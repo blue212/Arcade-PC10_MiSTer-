@@ -1,0 +1,60 @@
+<misterromdescription>
+    <name>Bases Loaded (Prototype) (PC10)</name>
+    <setname>pc_bload</setname>
+    <year>1987</year>
+    <manufacturer>Jaleco</manufacturer>
+    <rbf>PC10</rbf>
+    <rotation>horizontal</rotation>
+    <mameversion>277</mameversion>
+
+    <rom index="0" zip="playch10.zip">
+        <!--Region: single, Size: 0x4000 bytes-->
+        <part crc="503ee8b1" name="pck1-c.8t"/>
+        <!--Region: dual, Size: 0x4000 bytes-->
+        <part crc="d52fa07a" name="pch1-c__8t_e-2.8t"/>
+        <!--Region: gfx1, Size: 0x2000 bytes each-->
+        <part crc="9acffb30" name="pch1-c__8k.8k"/>
+        <part crc="c1232eee" name="pch1-c__8m_e-1.8m"/>
+        <part crc="30c15e23" name="pch1-c__8p_e-1.8p"/>
+        <!--Region: pal1, Size: 0x100 bytes-->
+        <part crc="e5414ca3" name="pch1-c-6f.82s129an.6f"/>
+        <!--Region: pal2, Size: 0x100 bytes-->
+        <part crc="a2625c6e" name="pch1-c-6e.82s129an.6e"/>
+        <!--Region: pal3, Size: 0x100 bytes-->
+        <part crc="1213ebd4" name="pch1-c-6d.82s129an.6d"/>
+    </rom>
+
+    <rom index="1" zip="pc_bload.zip">
+        <!--Region: prg, Size: 0x40000 bytes-->
+        <part crc="14a77a61" name="u3"/>
+        <part crc="f158f941" name="bases loaded 9a70 prg-h.u4"/>
+
+        <!--Region: gfx2, Size: 0x20000 bytes-->
+        <part crc="02ff6ae9" name="u1"/>
+    </rom>
+
+    <rom index="2" zip="pc_bload.zip">
+        <!--Region: instructions, Size: 0x2000 bytes-->
+        <part crc="43879cc5" name="new game 1.u2"/>
+        <!--how-to-play heading BASES LOADED (the ROM says NEW GAME)-->
+        <patch offset="0x3ff">0e 0d 1f 11 1f 42 18 1b 0d 10 11 10</patch>
+        <!--routine at C430h: copy the menu name BASES LOADED into the slot record (+21h), then jp C9C9h-->
+        <patch offset="0x430">f5 c5 d5 e5 7d e6 c0 c6 21 5f 54 21 4a c4 01 13 00 ed b0 e1 d1 c1 f1 c3 c9 c9 0b 0a 1c 0e 1c 3f 15 18 0a 0d 0e 0d 3f 3e 3e 3e 3e 3e 3e</patch>
+        <!--end of the menu record program: jp C9C9h -> jp C430h-->
+        <patch offset="0xecc">c3 30 c4</patch>
+        <!--check adjust byte (was 44): keeps the BIOS cartridge check at C9-->
+        <patch offset="0x1fff">04</patch>
+    </rom>
+
+    <rom index="3">
+        <!--Region: security, Size: 0x10 bytes-->
+        <!--security.u6 in pc_bload.zip is a raw RP5H01 dump (every byte inverted and bit-reversed
+            compared with the other games' security.prm).-->
+        <!--<part crc="5b4f6930" name="security.u6"/>-->
+        <part>b5 65 1d b5 94 e8 3f 5c 04 04 ff ff 04 04 ff ff</part>
+    </rom>
+
+    <rom index="4">
+        <part>61</part>
+    </rom>
+</misterromdescription>

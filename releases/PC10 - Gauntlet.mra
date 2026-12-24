@@ -1,0 +1,50 @@
+<misterromdescription>
+    <name>Gauntlet (PC10)</name>
+    <setname>pc_gntlt</setname>
+    <year>1987</year>
+    <manufacturer>Tengen / Atari / Nintendo</manufacturer>
+    <rbf>PC10</rbf>
+    <rotation>horizontal</rotation>
+    <mameversion>277</mameversion>
+
+    <rom index="0" zip="playch10.zip">
+        <!--Region: single, Size: 0x4000 bytes-->
+        <part crc="503ee8b1" name="pck1-c.8t"/>
+        <!--Region: dual, Size: 0x4000 bytes-->
+        <part crc="d52fa07a" name="pch1-c__8t_e-2.8t"/>
+        <!--Region: gfx1, Size: 0x2000 bytes each-->
+        <part crc="9acffb30" name="pch1-c__8k.8k"/>
+        <part crc="c1232eee" name="pch1-c__8m_e-1.8m"/>
+        <part crc="30c15e23" name="pch1-c__8p_e-1.8p"/>
+        <!--Region: pal1, Size: 0x100 bytes-->
+        <part crc="e5414ca3" name="pch1-c-6f.82s129an.6f"/>
+        <!--Region: pal2, Size: 0x100 bytes-->
+        <part crc="a2625c6e" name="pch1-c-6e.82s129an.6e"/>
+        <!--Region: pal3, Size: 0x100 bytes-->
+        <part crc="1213ebd4" name="pch1-c-6d.82s129an.6d"/>
+    </rom>
+
+    <rom index="1" zip="pc_gntlt.zip">
+        <!--Region: prg, Size: 0x20000 bytes-->
+        <part crc="834d1924" name="nes-gl-0 prg"/>
+        <part crc="834d1924" name="nes-gl-0 prg"/>
+
+        <!--Region: gfx2, Size: 0x10000 bytes-->
+        <part crc="26d819a2" name="nes-gl-0 chr"/>
+        <part crc="26d819a2" name="nes-gl-0 chr"/>
+    </rom>
+
+    <rom index="2" zip="pc_gntlt.zip">
+        <!--Region: instructions, Size: 0x2000 bytes-->
+        <part crc="57575b92" name="u3gl"/>
+    </rom>
+
+    <rom index="3" zip="pc_gntlt.zip">
+        <!--Region: security, Size: 0x10 bytes-->
+        <part crc="ba7f2e13" name="security.prm"/>
+    </rom>
+
+    <rom index="4">
+        <part>80</part>
+    </rom>
+</misterromdescription>

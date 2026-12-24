@@ -1,0 +1,65 @@
+<misterromdescription>
+    <name>Virus (Prototype 3-12-90) (PC10)</name>
+    <setname>pc_virus</setname>
+    <year>1990</year>
+    <manufacturer>Nintendo</manufacturer>
+    <rbf>PC10</rbf>
+    <rotation>horizontal</rotation>
+    <mameversion>277</mameversion>
+
+    <rom index="0" zip="playch10.zip">
+        <!--Region: single, Size: 0x4000 bytes-->
+        <part crc="503ee8b1" name="pck1-c.8t"/>
+        <!--Region: dual, Size: 0x4000 bytes-->
+        <part crc="d52fa07a" name="pch1-c__8t_e-2.8t"/>
+        <!--Region: gfx1, Size: 0x2000 bytes each-->
+        <part crc="9acffb30" name="pch1-c__8k.8k"/>
+        <part crc="c1232eee" name="pch1-c__8m_e-1.8m"/>
+        <part crc="30c15e23" name="pch1-c__8p_e-1.8p"/>
+        <!--Region: pal1, Size: 0x100 bytes-->
+        <part crc="e5414ca3" name="pch1-c-6f.82s129an.6f"/>
+        <!--Region: pal2, Size: 0x100 bytes-->
+        <part crc="a2625c6e" name="pch1-c-6e.82s129an.6e"/>
+        <!--Region: pal3, Size: 0x100 bytes-->
+        <part crc="1213ebd4" name="pch1-c-6d.82s129an.6d"/>
+    </rom>
+
+    <rom index="1" zip="pc_virus.zip">
+        <!--Region: prg, Size: 0x8000 bytes-->
+        <part crc="a5239a77" name="virus 3-12-90.u4"/>
+        <part crc="a5239a77" name="virus 3-12-90.u4"/>
+        <part crc="a5239a77" name="virus 3-12-90.u4"/>
+        <part crc="a5239a77" name="virus 3-12-90.u4"/>
+        <part crc="a5239a77" name="virus 3-12-90.u4"/>
+        <part crc="a5239a77" name="virus 3-12-90.u4"/>
+        <part crc="a5239a77" name="virus 3-12-90.u4"/>
+        <part crc="a5239a77" name="virus 3-12-90.u4"/>
+        <!--Region: gfx2, Size: 0x08000 bytes-->
+        <part crc="d233c2ae" name="virus 3-12-90.u1"/>
+    </rom>
+
+    <rom index="2" zip="pc_virus.zip">
+        <!--Region: instructions, Size: 0x2000 bytes-->
+        <part crc="d2764d91" name="u2"/>
+        <!--how-to-play heading VIRUS (the ROM says NEW GAME)-->
+        <patch offset="0x3ff">22 15 1e 21 1f 00 00 00 00 00</patch>
+        <!--routine at C430h: copy the menu name VIRUS into the slot record (+21h), then jp C9C9h-->
+        <patch offset="0x430">f5 c5 d5 e5 7d e6 c0 c6 21 5f 54 21 4a c4 01 13 00 ed b0 e1 d1 c1 f1 c3 c9 c9 1f 12 1b 1e 1c 3f 3e 3e 3e 3e 3e 3e 3e 3e 3e 3e 3e 3e 3e</patch>
+        <!--end of the menu record program: jp C9C9h -> jp C430h-->
+        <patch offset="0xec5">c3 30 c4</patch>
+        <!--check adjust byte (was E2): keeps the BIOS cartridge check at C9-->
+        <patch offset="0x1fff">11</patch>
+    </rom>
+
+    <rom index="3">
+        <!--Region: security, Size: 0x10 bytes-->
+        <!--security.u6 in pc_virus.zip is a raw RP5H01 dump (every byte inverted and bit-reversed
+            compared with the other games' security.prm).-->
+        <!--<part crc="5b4f6930" name="security.u6"/>-->
+        <part>b5 65 1d b5 94 e8 3f 5c 04 04 ff ff 04 04 ff ff</part>
+    </rom>
+
+    <rom index="4">
+        <part>61</part>
+    </rom>
+</misterromdescription>

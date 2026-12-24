@@ -1,0 +1,129 @@
+<misterromdescription>
+    <name>PC10 (10 games)</name>
+    <setname>playch10</setname>
+    <year>1986</year>
+    <manufacturer>Nintendo</manufacturer>
+    <rbf>PC10</rbf>
+    <rotation>horizontal</rotation>
+    <mameversion>277</mameversion>
+
+    <!-- Cartridge slots:
+          1  Castlevania (PC10)
+          2  Double Dragon (PC10)
+          3  The Goonies (PC10)
+          4  Mike Tyson's Punch-Out!! (PC10)
+          5  Ninja Gaiden (PC10)
+          6  Super Mario Bros. (PC10)
+          7  Super Mario Bros. 2 (PC10)
+          8  Super Mario Bros. 3 (PC10)
+          9  Teenage Mutant Ninja Turtles (PC10)
+         10  Teenage Mutant Ninja Turtles II: The Arcade Game (PC10)
+    -->
+
+    <rom index="0" zip="playch10.zip">
+        <!--Region: single, Size: 0x4000 bytes-->
+        <part crc="503ee8b1" name="pck1-c.8t"/>
+        <!--Region: dual, Size: 0x4000 bytes-->
+        <part crc="d52fa07a" name="pch1-c__8t_e-2.8t"/>
+        <!--Region: gfx1, Size: 0x2000 bytes each-->
+        <part crc="9acffb30" name="pch1-c__8k.8k"/>
+        <part crc="c1232eee" name="pch1-c__8m_e-1.8m"/>
+        <part crc="30c15e23" name="pch1-c__8p_e-1.8p"/>
+        <!--Region: pal1, Size: 0x100 bytes-->
+        <part crc="e5414ca3" name="pch1-c-6f.82s129an.6f"/>
+        <!--Region: pal2, Size: 0x100 bytes-->
+        <part crc="a2625c6e" name="pch1-c-6e.82s129an.6e"/>
+        <!--Region: pal3, Size: 0x100 bytes-->
+        <part crc="1213ebd4" name="pch1-c-6d.82s129an.6d"/>
+    </rom>
+
+    <!-- PRG / CHR: slot n at n * 0x80000 (PRG at +0, CHR at +0x40000) -->
+    <rom index="1">
+        <!-- slot 1: Castlevania (PC10), 0x60000 bytes -->
+        <part zip="pc_cvnia.zip" crc="add4fc52" name="u1cv"/>
+        <part zip="pc_cvnia.zip" crc="7885e567" name="u2cv"/>
+        <part repeat="131072">00</part>
+        <part repeat="131072">00</part>
+        <part repeat="131072">00</part>
+        <!-- slot 2: Double Dragon (PC10), 0x60000 bytes -->
+        <part zip="pc_ddrgn.zip" crc="05c97f64" name="wd-u4"/>
+        <part zip="pc_ddrgn.zip" crc="05c97f64" name="wd-u4"/>
+        <part zip="pc_ddrgn.zip" crc="5ebe0fd0" name="wd-u1"/>
+        <part repeat="131072">00</part>
+        <!-- slot 3: The Goonies (PC10), 0x60000 bytes -->
+        <part zip="pc_goons.zip" crc="efeb0c34" name="gn-u1"/>
+        <part repeat="98304">00</part>
+        <part repeat="131072">00</part>
+        <part zip="pc_goons.zip" crc="0f9c7f49" name="gn-u2"/>
+        <part repeat="114688">00</part>
+        <part repeat="131072">00</part>
+        <!-- slot 4: Mike Tyson's Punch-Out!! (PC10), 0x60000 bytes -->
+        <part zip="pc_miket.zip" crc="dfd9a2ee" name="u1pt"/>
+        <part repeat="131072">00</part>
+        <part zip="pc_miket.zip" crc="570b48ea" name="u3pt"/>
+        <part repeat="131072">00</part>
+        <!-- slot 5: Ninja Gaiden (PC10), 0x60000 bytes -->
+        <part zip="pc_ngaid.zip" crc="5f1e7b19" name="u4ng"/>
+        <part zip="pc_ngaid.zip" crc="5f1e7b19" name="u4ng"/>
+        <part zip="pc_ngaid.zip" crc="eccd2dcb" name="u1ng"/>
+        <part repeat="131072">00</part>
+        <!-- slot 6: Super Mario Bros. (PC10), 0x60000 bytes -->
+        <part zip="pc_smb.zip" crc="5cf548d3" name="u1sm"/>
+        <part repeat="98304">00</part>
+        <part repeat="131072">00</part>
+        <part zip="pc_smb.zip" crc="867b51ad" name="u2sm"/>
+        <part repeat="122880">00</part>
+        <part repeat="131072">00</part>
+        <!-- slot 7: Super Mario Bros. 2 (PC10), 0x60000 bytes -->
+        <part zip="pc_smb2.zip" crc="07854b3f" name="mw-u5"/>
+        <part zip="pc_smb2.zip" crc="07854b3f" name="mw-u5"/>
+        <part zip="pc_smb2.zip" crc="f2ba1170" name="mw-u1"/>
+        <part repeat="131072">00</part>
+        <!-- slot 8: Super Mario Bros. 3 (PC10), 0x60000 bytes -->
+        <part zip="pc_smb3.zip" crc="590b4d7c" name="u4um"/>
+        <part zip="pc_smb3.zip" crc="bce25425" name="u5um"/>
+        <part zip="pc_smb3.zip" crc="c2928c49" name="u1um"/>
+        <part repeat="131072">00</part>
+        <!-- slot 9: Teenage Mutant Ninja Turtles (PC10), 0x60000 bytes -->
+        <part zip="pc_tmnt.zip" crc="0ccd28d5" name="u4u2"/>
+        <part zip="pc_tmnt.zip" crc="0ccd28d5" name="u4u2"/>
+        <part zip="pc_tmnt.zip" crc="91f01f53" name="u1u2"/>
+        <part repeat="131072">00</part>
+        <!-- slot 10: Teenage Mutant Ninja Turtles II: The Arcade Game (PC10), 0x80000 bytes -->
+        <part zip="pc_tmnt2.zip" crc="717e1c46" name="2n-u5"/>
+        <part zip="pc_tmnt2.zip" crc="0dbc575f" name="2n-u1"/>
+    </rom>
+
+    <!-- instruction ROMs: slot n at n * 0x2000 -->
+    <rom index="2">
+        <part zip="pc_cvnia.zip" crc="a2d4245d" name="u4cv"/>
+        <part zip="pc_ddrgn.zip" crc="dfca1578" name="wd-u2"/>
+        <part zip="pc_goons.zip" crc="33adedd2" name="gn-u3"/>
+        <part zip="pc_miket.zip" crc="b434e567" name="u5pt"/>
+        <part zip="pc_ngaid.zip" crc="7505de96" name="u2ng"/>
+        <part zip="pc_smb.zip" crc="4b5f717d" name="u3sm"/>
+        <part zip="pc_smb2.zip" crc="beaeb43a" name="mw-u3"/>
+        <part zip="pc_smb3.zip" crc="45e92f7f" name="u3um"/>
+        <part zip="pc_tmnt.zip" crc="bdce58c0" name="u2u2"/>
+        <part zip="pc_tmnt2.zip" crc="65298370" name="2n-u3"/>
+    </rom>
+
+    <!-- security PROMs: slot n at n * 0x10 -->
+    <rom index="3">
+        <part zip="pc_cvnia.zip" crc="7da2f045" name="security.prm"/>
+        <part zip="pc_ddrgn.zip" crc="f9739d62" name="security.prm"/>
+        <part zip="pc_goons.zip" crc="cdd62d08" name="security.prm"/>
+        <part zip="pc_miket.zip" crc="60f7ea1d" name="security.prm"/>
+        <part zip="pc_ngaid.zip" crc="ec5641d6" name="security.prm"/>
+        <part zip="pc_smb.zip" crc="bd82d775" name="security.prm"/>
+        <part zip="pc_smb2.zip" crc="372f4e84" name="security.prm"/>
+        <part zip="pc_smb3.zip" crc="e48f4945" name="security.prm"/>
+        <part zip="pc_tmnt.zip" crc="f5a38e98" name="security.prm"/>
+        <part zip="pc_tmnt2.zip" crc="237e8519" name="security.prm"/>
+    </rom>
+
+    <!-- config bytes {mapper, mirroring, 000}: slot n at n -->
+    <rom index="4">
+        <part>28 60 38 51 61 08 70 70 61 70</part>
+    </rom>
+</misterromdescription>
