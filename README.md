@@ -16,9 +16,6 @@ This is a FPGA implementation of the PC10 arcade system supporting single or dua
 * BIOStype - Single or dual - Single switches automatically between PC10 and NES screens. Dual allows splitscreen over HDMI or dual screens.
 * Cabinet type - 4 or 5 buttons cabinet (single bios only).
 * Timer - timer LED overlay (single bios only).
-* Save State Slot - 1-4
-* Save State - saves the save state.
-* Load State - loads the save state.
 
 * DIPS - DIP switch settings
 * Time per Coin
